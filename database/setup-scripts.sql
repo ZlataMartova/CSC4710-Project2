@@ -32,7 +32,7 @@ CREATE TABLE request(
   square_footage INT,
   material VARCHAR(20),
   current_material VARCHAR(20),
-  floor_removal BOOL,
+  floor_removal TINYINT(1),
   service_address VARCHAR(200),
   installation_date DATE,
   budget INT,
@@ -105,8 +105,7 @@ CREATE TABLE order_item (
   actual_material_quantity DECIMAL(10,2),
 
   FOREIGN KEY (order_id) REFERENCES orders(order_id),
-  FOREIGN KEY (product_name) REFERENCES flooring(product_name),
-  FOREIGN KEY (area_id) REFERENCES req_room(room_id)
+  FOREIGN KEY (product_name) REFERENCES flooring(product_name)
 );
 
 
@@ -150,16 +149,6 @@ CREATE TABLE payment (
   FOREIGN KEY (bill_id) REFERENCES bill(bill_id),
   FOREIGN KEY (client_id) REFERENCES client(client_id)
 );
-
-
-
-
-
-
-
-
-
-
 
 
 
